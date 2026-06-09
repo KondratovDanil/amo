@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+WORKDIR /app
+RUN pip install pandas numpy
+COPY create_dataset.py .
+CMD ["python", "create_dataset.py"]

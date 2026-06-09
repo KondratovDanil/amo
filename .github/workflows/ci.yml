@@ -1,0 +1,16 @@
+name: ML Pipeline CI
+
+on:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Скачивание кода из Git
+        uses: actions/checkout@v4
+
+      - name: Запуск Docker Compose
+        run: docker compose up

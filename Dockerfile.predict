@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+WORKDIR /app
+RUN pip install scikit-learn numpy
+COPY make_prediction.py .
+CMD ["python", "make_prediction.py"]

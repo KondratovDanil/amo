@@ -1,0 +1,34 @@
+name: AMO
+
+services:
+  create_dataset:
+    build:
+      context: .
+      dockerfile: Dockerfile.create
+    volumes:
+      - ./data:/app/data
+    restart: "no"
+
+  train_model:
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    volumes:
+      - ./data:/app/data
+    environment:
+      - MAX_ITER=50000
+    depends_on:
+      create_dataset:
+        condition: service_completed_successfully
+    restart: "no"
+
+  make_prediction:
+    build:
+      context: .
+      dockerfile: Dockerfile.predict
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      train_model:
+        condition: service_completed_successfully
+    restart: "no"
